@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saisie Avancement — Agence Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ff-head: 'Syne', sans-serif;
+  --ff: 'DM Sans', sans-serif;
+  --fm: 'DM Mono', monospace;
+  --bg: #F4F1EB;
+  --bg2: #FFFFFF;
+  --bg3: #F0EDE6;
+  --border: rgba(0,0,0,0.08);
+  --border2: rgba(0,0,0,0.14);
+  --text: #1A1916;
+  --text2: #6B6660;
+  --text3: #A09890;
+  --accent: #8B5E3C;
+  --accent-light: rgba(139,94,60,0.1);
+  --accent2: #C8956A;
+  --green: #2D7D52;
+  --green-bg: rgba(45,125,82,0.1);
+  --amber: #B8760A;
+  --amber-bg: rgba(184,118,10,0.1);
+  --red: #C0392B;
+  --red-bg: rgba(192,57,43,0.1);
+  --blue: #2A6099;
+  --blue-bg: rgba(42,96,153,0.1);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+body {
+  font-family: var(--ff);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 24px 16px 60px;
+}
+
+.container {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.header-logo {
+  font-family: var(--ff-head);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.header-title {
+  font-family: var(--ff-head);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.header-sub {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+
+/* CARD */
+.card {
+  background: var(--bg2);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 14px;
+}
+.card-title {
+  font-family: var(--ff-head);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-icon { font-size: 16px; }
+
+/* FORM ELEMENTS */
+.form-group { margin-bottom: 14px; }
+.form-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 5px;
+}
+.form-select, .form-input, .form-textarea {
+  width: 100%;
+  background: var(--bg3);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  color: var(--text);
+  font-family: var(--ff);
+  font-size: 14px;
+  outline: none;
+  transition: border-color .15s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.form-select:focus, .form-input:focus, .form-textarea:focus {
+  border-color: var(--accent);
+  background: var(--bg2);
+}
+.form-select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B6660' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; }
+.form-textarea { resize: vertical; min-height: 80px; }
+
+/* DELIVERABLE CHECKLIST */
+.deliv-section { margin-bottom: 12px; }
+.deliv-section-title {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  padding: 6px 0;
+  border-bottom: 0.5px solid var(--border);
+  margin-bottom: 6px;
+}
+.deliv-check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 0.5px solid var(--border);
+  cursor: pointer;
+}
+.deliv-check-row:last-child { border-bottom: none; }
+
+.check-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border2);
+  background: var(--bg3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all .15s;
+}
+.check-box.checked { background: var(--green); border-color: var(--green); }
+.check-box.checked::after { content: '✓'; color: #fff; font-size: 12px; font-weight: 700; }
+
+.deliv-label { flex: 1; font-size: 14px; }
+.deliv-label.done { text-decoration: line-through; color: var(--text3); }
+
+.deliv-status {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+.status-done { background: var(--green-bg); color: var(--green); }
+.status-pending { background: var(--bg3); color: var(--text3); }
+
+/* PROGRESS INDICATOR */
+.progress-display {
+  background: var(--bg3);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-top: 12px;
+}
+.progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--text2);
+}
+.progress-track {
+  height: 6px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent2);
+  border-radius: 99px;
+  transition: width .4s;
+}
+
+/* SUBMIT BUTTON */
+.btn-submit {
+  width: 100%;
+  padding: 14px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--ff-head);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s;
+  letter-spacing: .02em;
+}
+.btn-submit:hover { background: var(--accent2); transform: translateY(-1px); }
+.btn-submit:active { transform: none; }
+.btn-submit:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--text);
+  color: var(--bg);
+  padding: 12px 20px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform .3s;
+  z-index: 100;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* SUCCESS STATE */
+.success-screen {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+}
+.success-screen.show { display: block; }
+.success-icon { font-size: 48px; margin-bottom: 16px; }
+.success-title { font-family: var(--ff-head); font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+.success-sub { font-size: 14px; color: var(--text2); line-height: 1.6; }
+.btn-reset {
+  margin-top: 24px;
+  padding: 10px 24px;
+  background: var(--accent-light);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  font-family: var(--ff);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* CONFIG OVERLAY */
+.config-bar {
+  background: var(--blue-bg);
+  border: 0.5px solid rgba(42,96,153,.2);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--blue);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.config-input {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--blue);
+  font-family: var(--fm);
+  font-size: 11px;
+  flex: 1;
+}
+
+/* BADGE */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.badge-accent { background: var(--accent-light); color: var(--accent); }
+.badge-green { background: var(--green-bg); color: var(--green); }
+.badge-amber { background: var(--amber-bg); color: var(--amber); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-logo">ARCH — Studio Manager</div>
+    <div class="header-title">Saisie d'avancement</div>
+    <div class="header-sub">Renseignez vos livrables terminés et votre progression sur les projets en cours.</div>
+  </div>
+
+  <!-- CONFIG -->
+  <div class="config-bar" id="configBar">
+    <span>⊞</span>
+    <span>Sheets ID :</span>
+    <input class="config-input" id="cfg-sheet" placeholder="ID Google Sheets (collez ici)" value="">
+    <span>|</span>
+    <input class="config-input" id="cfg-key" placeholder="Clé API" type="password" value="">
+    <button style="background:none;border:none;color:var(--blue);cursor:pointer;font-size:11px;font-weight:500;padding:0 4px" onclick="saveConfig()">Enreg.</button>
+  </div>
+
+  <!-- FORM -->
+  <div id="form-area">
+
+    <!-- Identité -->
+    <div class="card">
+      <div class="card-title"><span class="card-icon">◉</span> Mon identité</div>
+      <div class="form-group">
+        <label class="form-label">Collaborateur</label>
+        <select class="form-select" id="sel-collab" onchange="onCollabChange()">
+          <option value="">— Sélectionnez votre nom —</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Projet concerné</label>
+        <select class="form-select" id="sel-projet" onchange="onProjChange()">
+          <option value="">— Sélectionnez un projet —</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Livrables -->
+    <div class="card" id="card-livrables" style="display:none">
+      <div class="card-title"><span class="card-icon">◫</span> Livrables à cocher</div>
+      <div id="livrables-list"></div>
+      <div class="progress-display" id="progress-display" style="display:none">
+        <div class="progress-row"><span>Avancement phase courante</span><span id="prog-pct" style="font-family:var(--fm);font-weight:500">0%</span></div>
+        <div class="progress-track"><div class="progress-fill" id="prog-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- Commentaire -->
+    <div class="card" id="card-comment" style="display:none">
+      <div class="card-title"><span class="card-icon">◈</span> Note & blocages</div>
+      <div class="form-group">
+        <label class="form-label">Commentaire (optionnel)</label>
+        <textarea class="form-textarea" id="input-comment" placeholder="Précisez un blocage, une demande de validation, une note pour le chef de projet..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Date prévisionnelle de complétion</label>
+        <input type="date" class="form-input" id="input-date">
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <button class="btn-submit" id="btn-submit" onclick="submitForm()" disabled>Enregistrer mon avancement</button>
+
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="success-screen">
+    <div class="success-icon">✓</div>
+    <div class="success-title">Avancement enregistré !</div>
+    <div class="success-sub">Vos données ont été transmises au tableau de bord de l'agence.<br>Le chef de projet sera automatiquement notifié.</div>
+    <button class="btn-reset" onclick="resetForm()">Saisir un autre avancement</button>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  DATA (embarquée — remplacée par Sheets si connecté)
+// ═══════════════════════════════════════════════════════
+let COLLABS = [
+  {id:0, name:'Amadou Koné', grade:'Architecte Senior'},
+  {id:1, name:'Fatoumata Bah', grade:'Chef de Projet'},
+  {id:2, name:'Kofi Mensah', grade:'Architecte'},
+  {id:3, name:'Mariam Touré', grade:'Architecte Stagiaire'},
+  {id:4, name:'Yves Gnagna', grade:'Dessinateur'},
+  {id:5, name:'Inès Ouédraogo', grade:'Architecte'},
+];
+
+let PROJECTS = [
+  {id:0, name:'Villa Cocody', client:'Famille Konan', phase:'Exécution'},
+  {id:1, name:'Résidence Plateau', client:'Groupe Immobilier CI', phase:'Avant-projet'},
+  {id:2, name:'Bureau Marcory', client:'SIFCA', phase:'Permis'},
+  {id:3, name:'École Yopougon', client:'Ministère Éducation', phase:'Chantier'},
+  {id:4, name:'Hôtel Treichville', client:'Groupe Noom', phase:'Esquisse'},
+  {id:5, name:'Clinique Abobo', client:'Dr. Ouattara', phase:'Avant-projet'},
+  {id:6, name:'Bibliothèque Bouaké', client:'Mairie de Bouaké', phase:'Exécution'},
+  {id:7, name:'Résidence Riviera', client:'Famille Diomandé', phase:'Esquisse'},
+];
+
+// Livrables par projet × phase (structure simplifiée)
+const DELIVERABLES_MAP = {
+  0: { 'Exécution': ["Plans d'exécution","Cahier des charges","Plans de structure","Appel d'offres"] },
+  1: { 'Avant-projet': ["Coupes / Façades","Rapport technique","Devis estimatif"] },
+  2: { 'Permis': ["Dossier PC","Plans conformes","Notice descriptive"] },
+  3: { 'Chantier': ["Rapport mensuel chantier","PV réunion de chantier","Suivi hebdomadaire"] },
+  4: { 'Esquisse': ["Plan masse","Rapport d'esquisse","Estimation budgétaire"] },
+  5: { 'Avant-projet': ["Plans APD","Coupes / Façades","Rapport technique"] },
+  6: { 'Exécution': ["Plans d'exécution","DCE","Plans de structure"] },
+  7: { 'Esquisse': ["Plan masse","Rapport d'esquisse"] },
+};
+
+// ═══════════════════════════════════════════════════════
+//  CONFIG SHEETS
+// ═══════════════════════════════════════════════════════
+let sheetId = localStorage.getItem('arch_sheet_id')||'';
+let apiKey  = localStorage.getItem('arch_api_key')||'';
+
+function saveConfig(){
+  sheetId = document.getElementById('cfg-sheet').value.trim();
+  apiKey  = document.getElementById('cfg-key').value.trim();
+  localStorage.setItem('arch_sheet_id', sheetId);
+  localStorage.setItem('arch_api_key', apiKey);
+  if(sheetId && apiKey) loadFromSheets();
+  else showToast('Config enregistrée localement');
+}
+
+if(sheetId) document.getElementById('cfg-sheet').value = sheetId;
+if(apiKey) document.getElementById('cfg-key').value = apiKey;
+
+async function loadFromSheets(){
+  if(!sheetId||!apiKey) return;
+  try {
+    const base = `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values`;
+    const [cr, pr] = await Promise.all([
+      fetch(`${base}/COLLABORATEURS?key=${apiKey}`).then(r=>r.json()),
+      fetch(`${base}/PROJETS?key=${apiKey}`).then(r=>r.json()),
+    ]);
+    if(cr.values?.length>1){
+      COLLABS = cr.values.slice(1).map((r,i)=>({id:i,name:r[1]||'Collaborateur',grade:r[3]||'Architecte'}));
+    }
+    if(pr.values?.length>1){
+      PROJECTS = pr.values.slice(1).map((r,i)=>({id:i,name:r[1]||'Projet',client:r[2]||'',phase:r[4]||'Esquisse'}));
+    }
+    populateSelects();
+    showToast('Données chargées depuis Google Sheets ✓');
+    document.getElementById('configBar').style.background='rgba(45,125,82,0.08)';
+    document.getElementById('configBar').style.borderColor='rgba(45,125,82,0.2)';
+    document.getElementById('configBar').style.color='var(--green)';
+  } catch(e){ showToast('Erreur Sheets : '+e.message); }
+}
+
+// ═══════════════════════════════════════════════════════
+//  POPULATE SELECTS
+// ═══════════════════════════════════════════════════════
+function populateSelects(){
+  const cs = document.getElementById('sel-collab');
+  cs.innerHTML = '<option value="">— Sélectionnez votre nom —</option>' +
+    COLLABS.map(c=>`<option value="${c.id}">${c.name} — ${c.grade}</option>`).join('');
+
+  const ps = document.getElementById('sel-projet');
+  ps.innerHTML = '<option value="">— Sélectionnez un projet —</option>' +
+    PROJECTS.map(p=>`<option value="${p.id}">${p.name} — Phase : ${p.phase}</option>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════
+//  FORM LOGIC
+// ═══════════════════════════════════════════════════════
+let checkedItems = {};
+
+function onCollabChange(){ checkFormReady(); }
+
+function onProjChange(){
+  const projId = parseInt(document.getElementById('sel-projet').value);
+  if(isNaN(projId)){ document.getElementById('card-livrables').style.display='none'; return; }
+  const proj = PROJECTS[projId];
+  const phases = DELIVERABLES_MAP[projId] || {};
+  checkedItems = {};
+
+  let html = '';
+  Object.entries(phases).forEach(([phase, items])=>{
+    html += `<div class="deliv-section">
+      <div class="deliv-section-title">${phase}</div>
+      ${items.map((name,i)=>{
+        const key = `${projId}-${phase}-${i}`;
+        return `<div class="deliv-check-row" onclick="toggleDeliv('${key}',this)">
+          <div class="check-box" id="cb-${key}"></div>
+          <span class="deliv-label" id="lbl-${key}">${name}</span>
+          <span class="deliv-status status-pending" id="st-${key}">En cours</span>
+        </div>`;
+      }).join('')}
+    </div>`;
+  });
+
+  if(!html) html = `<div style="text-align:center;padding:20px;color:var(--text3);font-size:13px">Aucun livrable en cours pour la phase « ${proj.phase} »</div>`;
+
+  document.getElementById('livrables-list').innerHTML = html;
+  document.getElementById('card-livrables').style.display='block';
+  document.getElementById('card-comment').style.display='block';
+  document.getElementById('progress-display').style.display='block';
+  updateProgress(projId);
+  checkFormReady();
+}
+
+function toggleDeliv(key, row){
+  const cb = document.getElementById('cb-'+key);
+  const lbl = document.getElementById('lbl-'+key);
+  const st = document.getElementById('st-'+key);
+  const was = !!checkedItems[key];
+  checkedItems[key] = !was;
+  cb.classList.toggle('checked', !was);
+  lbl.classList.toggle('done', !was);
+  st.textContent = !was ? 'Terminé' : 'En cours';
+  st.className = 'deliv-status ' + (!was ? 'status-done' : 'status-pending');
+  const projId = parseInt(document.getElementById('sel-projet').value);
+  updateProgress(projId);
+  checkFormReady();
+}
+
+function updateProgress(projId){
+  const phases = DELIVERABLES_MAP[projId]||{};
+  let total=0,done=0;
+  Object.entries(phases).forEach(([phase,items])=>{
+    items.forEach((_,i)=>{
+      const key=`${projId}-${phase}-${i}`;
+      total++;
+      if(checkedItems[key]) done++;
+    });
+  });
+  const pct = total>0 ? Math.round(done/total*100) : 0;
+  document.getElementById('prog-pct').textContent = pct+'%';
+  document.getElementById('prog-bar').style.width = pct+'%';
+}
+
+function checkFormReady(){
+  const hasCollab = document.getElementById('sel-collab').value !== '';
+  const hasProj = document.getElementById('sel-projet').value !== '';
+  document.getElementById('btn-submit').disabled = !(hasCollab && hasProj);
+}
+
+// ═══════════════════════════════════════════════════════
+//  SUBMIT
+// ═══════════════════════════════════════════════════════
+async function submitForm(){
+  const collabId = document.getElementById('sel-collab').value;
+  const projId   = document.getElementById('sel-projet').value;
+  const comment  = document.getElementById('input-comment').value;
+  const date     = document.getElementById('input-date').value;
+  const now      = new Date().toLocaleDateString('fr-FR');
+  const btn      = document.getElementById('btn-submit');
+
+  btn.disabled=true; btn.textContent='Enregistrement...';
+
+  const rows = Object.entries(checkedItems)
+    .filter(([,done])=>done)
+    .map(([key])=>[key, collabId, 'terminé', now, comment||'', date||'']);
+
+  if(rows.length===0){
+    showToast('Aucun livrable coché. Cochez au moins un livrable terminé.');
+    btn.disabled=false; btn.textContent='Enregistrer mon avancement';
+    return;
+  }
+
+  try {
+    if(sheetId && apiKey){
+      const url=`https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/AVANCEMENT!A:F:append?valueInputOption=USER_ENTERED&key=${apiKey}`;
+      await fetch(url,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ values: rows })
+      });
+    }
+    document.getElementById('form-area').style.display='none';
+    document.getElementById('success-screen').classList.add('show');
+  } catch(e){
+    showToast('Erreur : '+e.message);
+    btn.disabled=false;
+    btn.textContent='Enregistrer mon avancement';
+  }
+}
+
+function resetForm(){
+  document.getElementById('form-area').style.display='block';
+  document.getElementById('success-screen').classList.remove('show');
+  document.getElementById('sel-collab').value='';
+  document.getElementById('sel-projet').value='';
+  document.getElementById('card-livrables').style.display='none';
+  document.getElementById('card-comment').style.display='none';
+  document.getElementById('input-comment').value='';
+  document.getElementById('input-date').value='';
+  checkedItems={};
+  document.getElementById('btn-submit').disabled=true;
+  document.getElementById('btn-submit').textContent='Enregistrer mon avancement';
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+// ═══════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════
+populateSelects();
+if(sheetId && apiKey) loadFromSheets();
+
+// Default today date
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('input-date').value = today;
+</script>
+</body>
+</html>
